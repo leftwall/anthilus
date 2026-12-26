@@ -321,6 +321,10 @@ impl Pane {
         self.populate();
     }
 
+    pub fn is_preview(&self) -> bool {
+        self.pane_type == PaneType::Preview
+    }
+
     fn finish_buffer(&mut self, text: String) -> Option<UpdateItemResult> {
         let Some(buffer) = &mut self.typing_buffer else {
             unreachable!();

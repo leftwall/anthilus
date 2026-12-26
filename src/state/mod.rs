@@ -138,6 +138,10 @@ impl Anthilus {
     }
 
     fn new_pane(&mut self) {
+        if self.get_hovered_pane().is_preview() {
+            return;
+        }
+
         let path = self.get_hovered_pane().hovered_item_path();
 
         self.panes.push(Pane::new(path));
