@@ -375,7 +375,7 @@ impl Pane {
     }
 
     fn title(&self, context: &RenderContext) -> String {
-        let text = if let Some(buffer) = &self.typing_buffer && !matches!(buffer.location(), TypingLocation::NewDirectory | TypingLocation::NewFile) {
+        let mut text = if let Some(buffer) = &self.typing_buffer && !matches!(buffer.location(), TypingLocation::NewDirectory | TypingLocation::NewFile) {
             if buffer.location() == TypingLocation::Goto {
                 format!("Go to: \x1b[1;31m{}", buffer.display_buffer())
             } else {
@@ -393,6 +393,11 @@ impl Pane {
                 path
             }
         };
+
+        if self.hovered {
+            text.insert_str(0, "\x1b[1;31m");
+            text.push_str("\x1b[0m");
+        }
 
         if context.x > 1 {
             text.replace('\n', format!("\n\x1b[{}C", context.x - 1).as_str())
