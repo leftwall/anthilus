@@ -45,11 +45,17 @@ impl Item {
             self.name()
         };
 
-        if text.len() > context.width as usize {
-            while text.len() > context.width as usize - 3 {
-                text.pop();
+        let width = context.width as usize;
+
+        if text.len() > width {
+            let mut lines = Vec::new();
+            while text.len() > width {
+                let segments = text.split_at(width);
+                lines.push(segments.0.to_string());
+                text = segments.1.to_string();
             }
-            text.push_str("...");
+            lines.push(text);
+            text = lines.join(format!("\n\x1b[{}C", context.x).as_str());
         }
 
         if !self.is_preview_line {

@@ -64,8 +64,12 @@ impl Pane {
         context.y += self.title_height() as u32;
 
         for item in &self.items[first_row..last_row] {
-            buffer.push_str(item.render(self.hovered, context).text.as_str());
-            context.y += 1;
+            let render = item.render(self.hovered, context).text;
+            buffer.push_str(render.as_str());
+            context.y += render.split('\n').count() as u32;
+            if item.expanded_index.is_some() {
+                context.y -= 4;
+            }
         }
 
         // name of file being created
@@ -211,7 +215,7 @@ impl Pane {
             }
         }
 
-        if should_set_index && !self.items.is_empty() && self.hovered_item_index >= self.items.len()
+        if (should_set_index && !self.items.is_empty() && self.hovered_item_index >= self.items.len()) || self.first_row >= self.items.len()
         {
             self.hovered_item_index = 0;
             self.first_row = 0;

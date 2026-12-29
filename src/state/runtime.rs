@@ -22,10 +22,8 @@ impl Anthilus {
         print!("\x1b[?25l\x1b[?1049h");
 
         loop {
-            print!("\x1b[H\x1b[2J\x1b[3J");
-
             if let Some(text) = self.render() {
-                print!("{text}");
+                print!("\x1b[H\x1b[2J\x1b[3J{text}");
             } else {
                 break;
             }
